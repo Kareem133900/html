@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل HTML الشامل - ملف PDF</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap');
+
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary-color: #0ea5e9;
+            --secondary-dark: #0284c7;
+            --accent-color: #f59e0b;
+            --accent-dark: #d97706;
+            --success-color: #10b981;
+            --success-dark: #059669;
+            --danger-color: #ef4444;
+            --danger-dark: #dc2626;
+            --warning-color: #f59e0b;
+            --warning-dark: #d97706;
+            --info-color: #3b82f6;
+            --info-dark: #2563eb;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --bg-gradient-start: #667eea;
+            --bg-gradient-end: #764ba2;
+            --border-color: #e2e8f0;
+            --border-light: #f1f5f9;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --radius-sm: 0.375rem;
+            --radius-md: 0.5rem;
+            --radius-lg: 0.75rem;
+            --radius-xl: 1rem;
+            --radius-2xl: 1.5rem;
+            --radius-full: 9999px;
+            --transition-fast: 150ms ease;
+            --transition-base: 250ms ease;
+            --transition-slow: 350ms ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.8;
+            color: var(--text-primary);
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            z-index: 9999;
+            transition: width 0.1s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-base);
+            z-index: 1000;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-2xl);
+            padding: 40px;
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            background-size: 200% 100%;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 0;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 40px;
+            position: relative;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        header .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        header .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+        }
+
+        header .meta-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        header .meta-item::before {
+            content: '📌';
+            font-size: 1.2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.5px;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            color: var(--primary-dark);
+            margin: 50px 0 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+            transition: width var(--transition-base);
+        }
+
+        h2:hover::before {
+            width: 120px;
+        }
+
+        h2 .icon {
+            display: inline-block;
+            font-size: 1.8rem;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
+            transition: transform var(--transition-base);
+        }
+
+        h2:hover .icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        h3 {
+            font-size: 1.75rem;
+            color: var(--text-primary);
+            margin: 35px 0 20px;
+            font-weight: 600;
+            position: relative;
+            padding-right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h3::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 70%;
+            background: linear-gradient(180deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+            transition: height var(--transition-base);
+        }
+
+        h3:hover::before {
+            height: 90%;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        p strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        code {
+            background: var(--bg-tertiary);
+            padding: 4px 10px;
+            border-radius: var(--radius-md);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+            color: var(--primary-color);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+
+        code::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left var(--transition-base);
+        }
+
+        code:hover::before {
+            left: 100%;
+        }
+
+        code:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        pre {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: var(--radius-xl);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            margin: 25px 0;
+            position: relative;
+            transition: all var(--transition-base);
+        }
+
+        pre::before {
+            content: '📝';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            opacity: 0.3;
+            transition: opacity var(--transition-base);
+        }
+
+        pre::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        }
+
+        pre:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        pre:hover::before {
+            opacity: 0.5;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            color: var(--text-primary);
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: var(--shadow-lg);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            background: var(--bg-primary);
+        }
+
+        th, td {
+            padding: 18px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+            padding: 20px 18px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--bg-tertiary);
+            transform: scale(1.01);
+        }
+
+        tr:hover td {
+            color: var(--primary-color);
+        }
+
+        .note {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-right: 4px solid var(--accent-color);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .note::before {
+            content: '💡';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 2rem;
+            opacity: 0.3;
+            transition: all var(--transition-base);
+        }
+
+        .note::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+        }
+
+        .note:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .note:hover::before {
+            opacity: 0.5;
+            transform: scale(1.1);
+        }
+
+        .note strong {
+            color: #92400e;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-base);
+        }
+
+        .info-box::before {
+            content: 'ℹ️';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 2rem;
+            opacity: 0.3;
+            transition: all var(--transition-base);
+        }
+
+        .info-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .info-box:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .info-box:hover::before {
+            opacity: 0.5;
+            transform: scale(1.1);
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            padding-right: 0;
+        }
+
+        .info-box h3::before {
+            display: none;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-right: 4px solid var(--danger-color);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .warning-box::before {
+            content: '⚠️';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-right: 4px solid var(--success-color);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .success-box::before {
+            content: '✅';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all var(--transition-base);
+            position: relative;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -2px;
+            right: 0;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform var(--transition-base);
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        a:hover::after {
+            transform: scaleX(1);
+        }
+
+        a:active {
+            transform: translateY(0);
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--border-color), transparent);
+            margin: 50px 0;
+            position: relative;
+        }
+
+        hr::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        ul, ol {
+            margin: 20px 0;
+            padding-right: 35px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            position: relative;
+            padding-right: 10px;
+        }
+
+        ul li::before {
+            content: '▸';
+            position: absolute;
+            right: -20px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        ol li {
+            counter-increment: item;
+        }
+
+        ol li::before {
+            content: counter(item) ".";
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .info-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 20px;
+            }
+            header {
+                background: white;
+            }
+            .note, .info-box, .warning-box, .success-box {
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                border-radius: var(--radius-xl);
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            h3 {
+                font-size: 1.25rem;
+            }
+            table {
+                font-size: 0.9em;
+            }
+            th, td {
+                padding: 12px;
+            }
+            header .meta-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        /* إضافة تأثيرات حركية */
+        .fade-in {
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-in {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .scale-in {
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* إضافة تأثيرات التمرير */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            z-index: 1000;
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        /* إضافة تأثيرات التفاعل */
+        .interactive {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interactive:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* إضافة تأثيرات النبض */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* إضافة تأثيرات الدوران */
+        .rotate {
+            animation: rotate 1s ease-in-out;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container fade-in">
+        <header>
+            <h1>📖 الدليل الشامل للغة HTML</h1>
+            <div class="meta-info">
+                <div class="meta-item"><strong>تاريخ الإصدار:</strong> يناير 2026</div>
+                <div class="meta-item"><strong>الإصدار:</strong> 1.0</div>
+                <div class="meta-item"><strong>شركه:</strong> VORTX</div>
+            </div>
+            <p style="margin-top: 20px;"><strong>الغرض:</strong> مرجع شامل لكل عناصر HTML وخصائصها، مع أمثلة عملية وتوضيحات تفصيلية</p>
+        </header>
+
+        <h2><span class="icon">📋</span>جدول المحتويات</h2>
+        <div class="info-box">
+            <ol>
+                <li><a href="#intro">مقدمة عن HTML</a></li>
+                <li><a href="#structure">الهيكل الأساسي</a></li>
+                <li><a href="#elements">العناصر الأساسية</a></li>
+                <li><a href="#forms">النماذج</a></li>
+                <li><a href="#tables">الجداول</a></li>
+                <li><a href="#semantic">العناصر الدلالية</a></li>
+                <li><a href="#multimedia">الوسائط المتعددة</a></li>
+                <li><a href="#attributes">السمات</a></li>
+                <li><a href="#best-practices">أفضل الممارسات</a></li>
+                <li><a href="#advanced">المفاهيم المتقدمة</a></li>
+                <li><a href="#resources">المصادر والأدوات</a></li>
+            </ol>
+        </div>
+
+        <h2 id="intro"><span class="icon">🎯</span>1. مقدمة عن HTML</h2>
+        <p><strong>HTML</strong> (HyperText Markup Language - لغة ترميز النص الفائق) هي اللغة الأساسية لبناء صفحات الويب. تُستخدم لوصف هيكل المحتوى وتنظيمه بشكل هرمي ومنطقي.</p>
+
+        <div class="info-box">
+            <h3>مميزات HTML</h3>
+            <ul>
+                <li>سهلة التعلم والاستخدام</li>
+                <li>مدعومة من جميع المتصفحات</li>
+                <li>مجانية ومفتوحة المصدر</li>
+                <li>تعمل مع جميع الأجهزة</li>
+                <li>متوافقة مع معايير الويب</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <strong>💡 ملاحظة هامة:</strong> HTML ليست لغة برمجة، بل لغة ترميز (Markup). لجعل صفحات الويب تفاعلية وجذابة، يجب استخدام CSS للتنسيق وJavaScript للتفاعل.
+        </div>
+
+        <h2 id="structure"><span class="icon">🏗️</span>2. الهيكل الأساسي</h2>
+        <p>يحتوي كل مستند HTML على هيكل أساسي يجب اتباعه. هذا الهيكل يضمن توافق الصفحة مع المعايير العالمية ويعمل بشكل صحيح في جميع المتصفحات.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;عنوان الصفحة&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    محتوى الصفحة هنا
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h2 id="elements"><span class="icon">🧩</span>3. العناصر الأساسية</h2>
+        <p>تتكون HTML من مجموعة من العناصر التي تستخدم لبناء هيكل الصفحة. كل عنصر له وظيفة محددة واستخداماته الخاصة.</p>
+
+        <h3>العناوين</h3>
+        <table>
+            <tr><th>العنصر</th><th>الوصف</th><th>مثال</th></tr>
+            <tr><td>&lt;h1&gt;</td><td>العنوان الرئيسي (مستوى 1)</td><td>&lt;h1&gt;الرئيسية&lt;/h1&gt;</td></tr>
+            <tr><td>&lt;h2&gt;</td><td>عنوان فرعي (مستوى 2)</td><td>&lt;h2&gt;من نحن&lt;/h2&gt;</td></tr>
+            <tr><td>&lt;h3&gt; إلى &lt;h6&gt;</td><td>عناوين فرعية أصغر</td><td>&lt;h3&gt;خدماتنا&lt;/h3&gt;</td></tr>
+        </table>
+
+        <h3>النصوص</h3>
+        <table>
+            <tr><th>العنصر</th><th>الوصف</th></tr>
+            <tr><td>&lt;p&gt;</td><td>فقرة نصية</td></tr>
+            <tr><td>&lt;br&gt;</td><td>سطر جديد</td></tr>
+            <tr><td>&lt;hr&gt;</td><td>خط أفقي</td></tr>
+            <tr><td>&lt;strong&gt;</td><td>نص مهم (عريض)</td></tr>
+            <tr><td>&lt;em&gt;</td><td>نص مؤكد (مائل)</td></tr>
+            <tr><td>&lt;mark&gt;</td><td>نص مظلل</td></tr>
+            <tr><td>&lt;small&gt;</td><td>نص صغير الحجم</td></tr>
+        </table>
+
+        <h3>الروابط</h3>
+        <pre><code>&lt;a href="https://example.com" target="_blank" rel="noopener"&gt;
+    زيارة الموقع
+&lt;/a&gt;</code></pre>
+
+        <h3>الصور</h3>
+        <pre><code>&lt;img src="image.jpg" alt="وصف الصورة" width="300" height="200" loading="lazy"&gt;</code></pre>
+
+        <h3>القوائم</h3>
+        <pre><code>&lt;ul&gt;
+    &lt;li&gt;عنصر 1&lt;/li&gt;
+    &lt;li&gt;عنصر 2&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol type="A"&gt;
+    &lt;li&gt;الخطوة الأولى&lt;/li&gt;
+    &lt;li&gt;الخطوة الثانية&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+        <h2 id="forms"><span class="icon">📝</span>4. النماذج (Forms)</h2>
+        <p>النماذج هي الطريقة الأساسية لجمع البيانات من المستخدمين. تُستخدم في تسجيل الدخول، التسجيل، إرسال الرسائل، وغيرها من التفاعلات.</p>
+
+        <div class="info-box">
+            <h3>أفضل ممارسات النماذج</h3>
+            <ul>
+                <li>استخدم تسميات واضحة لكل حقل</li>
+                <li>أضف رسائل خطأ مفيدة</li>
+                <li>تحقق من البيانات قبل الإرسال</li>
+                <li>استخدم أنواع الإدخال المناسبة</li>
+                <li>اجعل النموذج متجاوب</li>
+            </ul>
+        </div>
+
+        <h3>الهيكل الأساسي للنموذج</h3>
+        <pre><code>&lt;form action="/submit" method="POST"&gt;
+    &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" required&gt;
+
+    &lt;label for="email"&gt;البريد:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email"&gt;
+
+    &lt;label for="password"&gt;كلمة المرور:&lt;/label&gt;
+    &lt;input type="password" id="password" name="password"&gt;
+
+    &lt;input type="submit" value="إرسال"&gt;
+&lt;/form&gt;</code></pre>
+
+        <h3>أنواع حقول الإدخال</h3>
+        <table>
+            <tr><th>النوع</th><th>الوصف</th><th>مثال</th></tr>
+            <tr><td>text</td><td>نص عادي</td><td>&lt;input type="text"&gt;</td></tr>
+            <tr><td>email</td><td>بريد إلكتروني</td><td>&lt;input type="email"&gt;</td></tr>
+            <tr><td>password</td><td>كلمة مرور</td><td>&lt;input type="password"&gt;</td></tr>
+            <tr><td>number</td><td>أرقام فقط</td><td>&lt;input type="number" min="1" max="100"&gt;</td></tr>
+            <tr><td>date</td><td>تاريخ</td><td>&lt;input type="date"&gt;</td></tr>
+            <tr><td>file</td><td>رفع ملف</td><td>&lt;input type="file" accept=".jpg,.png"&gt;</td></tr>
+            <tr><td>checkbox</td><td>مربع اختيار</td><td>&lt;input type="checkbox"&gt;</td></tr>
+            <tr><td>radio</td><td>زر اختيار</td><td>&lt;input type="radio"&gt;</td></tr>
+            <tr><td>range</td><td>مستوى</td><td>&lt;input type="range" min="0" max="100"&gt;</td></tr>
+            <tr><td>color</td><td>لون</td><td>&lt;input type="color"&gt;</td></tr>
+        </table>
+
+        <h3>عناصر النموذج الأخرى</h3>
+        <pre><code>&lt;select name="country"&gt;
+    &lt;option value="eg"&gt;مصر&lt;/option&gt;
+    &lt;option value="sa"&gt;السعودية&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;textarea name="message" rows="4" cols="50"&gt;
+    النص الافتراضي هنا
+&lt;/textarea&gt;
+
+&lt;button type="submit"&gt;إرسال&lt;/button&gt;</code></pre>
+
+        <h2 id="tables"><span class="icon">📊</span>5. الجداول</h2>
+        <p>الجداول تُستخدم لعرض البيانات بشكل منظم. يجب استخدامها فقط للبيانات التبويبية، وليس للتنسيق العام للصفحة.</p>
+
+        <div class="note">
+            <strong>💡 نصيحة:</strong> للتنسيق العام للصفحة، استخدم CSS Grid أو Flexbox بدلاً من الجداول. الجداول مخصصة فقط للبيانات التبويبية.
+        </div>
+
+        <h3>هيكل الجدول</h3>
+        <pre><code>&lt;table&gt;
+    &lt;caption&gt;عنوان الجدول&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;الاسم&lt;/th&gt;
+            &lt;th&gt;العمر&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;أحمد&lt;/td&gt;
+            &lt;td&gt;25&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;
+            &lt;td&gt;المجموع&lt;/td&gt;
+            &lt;td&gt;25&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+
+        <h3>دمج الخلايا</h3>
+        <pre><code>&lt;tr&gt;
+    &lt;td colspan="2"&gt;خليتان معًا&lt;/td&gt;
+&lt;/tr&gt;
+
+&lt;tr&gt;
+    &lt;td rowspan="2"&gt;صفان معًا&lt;/td&gt;
+    &lt;td&gt;البيانات&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+
+        <h2 id="semantic"><span class="icon">🎨</span>6. العناصر الدلالية (HTML5)</h2>
+        <p>العناصر الدلالية تعطي معنى للمحتوى وتساعد محركات البحث وقارئات الشاشة في فهم هيكل الصفحة بشكل أفضل.</p>
+
+        <div class="info-box">
+            <h3>فوائد العناصر الدلالية</h3>
+            <ul>
+                <li>تحسين إمكانية الوصول (Accessibility)</li>
+                <li>تحسين محركات البحث (SEO)</li>
+                <li>كود أكثر نظافة وسهولة في الصيانة</li>
+                <li>فهم أفضل للمحتوى من قبل المتصفحات</li>
+            </ul>
+        </div>
+
+        <table>
+            <tr><th>العنصر</th><th>الوصف</th></tr>
+            <tr><td>&lt;header&gt;</td><td>رأس الصفحة أو القسم</td></tr>
+            <tr><td>&lt;nav&gt;</td><td>قائمة التنقل الرئيسية</td></tr>
+            <tr><td>&lt;main&gt;</td><td>المحتوى الرئيسي للصفحة</td></tr>
+            <tr><td>&lt;section&gt;</td><td>قسم مستقل من المحتوى</td></tr>
+            <tr><td>&lt;article&gt;</td><td>محتوى مستقل وقابل لإعادة الاستخدام</td></tr>
+            <tr><td>&lt;aside&gt;</td><td>محتوى جانبي</td></tr>
+            <tr><td>&lt;footer&gt;</td><td>تذييل الصفحة أو القسم</td></tr>
+            <tr><td>&lt;figure&gt;</td><td>وسائط مع شرح</td></tr>
+            <tr><td>&lt;figcaption&gt;</td><td>شرح الوسائط</td></tr>
+            <tr><td>&lt;time&gt;</td><td>تاريخ و/أو وقت</td></tr>
+            <tr><td>&lt;mark&gt;</td><td>نص مظلل</td></tr>
+        </table>
+
+        <h3>مثال على هيكل دلالي</h3>
+        <pre><code>&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;موقعي&lt;/h1&gt;
+        &lt;nav&gt;...&lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;h2&gt;مقال اليوم&lt;/h2&gt;
+            &lt;p&gt;المحتوى...&lt;/p&gt;
+        &lt;/article&gt;
+
+        &lt;aside&gt;
+            &lt;h3&gt;مقالات ذات صلة&lt;/h3&gt;
+        &lt;/aside&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;حقوق النشر &copy; 2024&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+
+        <h2 id="multimedia"><span class="icon">🎬</span>7. الوسائط المتعددة</h2>
+        <p>يدعم HTML إضافة أنواع مختلفة من الوسائط المتعددة مثل الصور والفيديو والصوت بشكل مباشر دون الحاجة إلى إضافات خارجية.</p>
+
+        <div class="note">
+            <strong>💡 نصيحة:</strong> لتحسين الأداء، استخدم تنسيقات الوسائط الحديثة المضغوطة، وحدد أبعاد الصور مسبقاً لتجنب تحول التخطيط (Layout Shift).
+        </div>
+
+        <h3>الفيديو</h3>
+        <pre><code>&lt;video controls width="640" height="360" poster="preview.jpg"&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    &lt;source src="video.webm" type="video/webm"&gt;
+    المتصفح لا يدعم الفيديو
+&lt;/video&gt;</code></pre>
+
+        <h3>الصوت</h3>
+        <pre><code>&lt;audio controls&gt;
+    &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+    &lt;source src="audio.ogg" type="audio/ogg"&gt;
+    المتصفح لا يدعم الصوت
+&lt;/audio&gt;</code></pre>
+
+        <h2 id="attributes"><span class="icon">⚙️</span>8. السمات (Attributes) المهمة</h2>
+        <p>السمات توفر معلومات إضافية عن العناصر وتتحكم في سلوكها ومظهرها. كل عنصر يمكن أن يحتوي على سمات متعددة.</p>
+
+        <div class="info-box">
+            <h3>أنواع السمات</h3>
+            <ul>
+                <li>السمات العامة: يمكن استخدامها مع أي عنصر</li>
+                <li>السمات الخاصة: مخصصة لعناصر محددة</li>
+                <li>سمات البيانات: لتخزين معلومات مخصصة</li>
+                <li>سمات إمكانية الوصول: لتحسين الوصولية</li>
+            </ul>
+        </div>
+
+        <table>
+            <tr><th>السمة</th><th>الوصف</th><th>مثال</th></tr>
+            <tr><td>id</td><td>معرف فريد للعنصر</td><td>id="main-header"</td></tr>
+            <tr><td>class</td><td>فئة لتجميع العناصر</td><td>class="btn btn-primary"</td></tr>
+            <tr><td>style</td><td>تنسيق CSS مباشر</td><td>style="color: red;"</td></tr>
+            <tr><td>title</td><td>تلميح يظهر عند التمرير</td><td>title="معلومات إضافية"</td></tr>
+            <tr><td>data-*</td><td>بيانات مخصصة</td><td>data-user-id="123"</td></tr>
+            <tr><td>aria-*</td><td>سمات إمكانية الوصول</td><td>aria-label="وصف"</td></tr>
+            <tr><td>contenteditable</td><td>يجعل العنصر قابلاً للتعديل</td><td>contenteditable="true"</td></tr>
+            <tr><td>draggable</td><td>يجعل العنصر قابلاً للسحب</td><td>draggable="true"</td></tr>
+            <tr><td>hidden</td><td>إخفاء العنصر</td><td>hidden</td></tr>
+            <tr><td>tabindex</td><td>ترتيب التنقل بالتاب</td><td>tabindex="1"</td></tr>
+            <tr><td>lang</td><td>لغة المحتوى</td><td>lang="ar"</td></tr>
+            <tr><td>dir</td><td>اتجاه النص</td><td>dir="rtl"</td></tr>
+        </table>
+
+        <h2 id="best-practices"><span class="icon">✨</span>9. أفضل الممارسات</h2>
+        <p>اتباع أفضل الممارسات في كتابة HTML يضمن إنشاء صفحات ويب عالية الجودة، متوافقة مع المعايير، وسهلة الصيانة.</p>
+
+        <h3>1. إمكانية الوصول (Accessibility)</h3>
+        <ul>
+            <li>استخدم سمة <code>alt</code> لجميع الصور</li>
+            <li>استخدم العناوين بشكل هرمي (<code>h1</code> → <code>h2</code> → <code>h3</code>)</li>
+            <li>أضف تسميات (labels) لجميع حقول النماذج</li>
+            <li>استخدم سمات <code>aria-*</code> للعناصر المعقدة</li>
+            <li>تأكد من إمكانية التنقل باللوحة المفاتيح</li>
+        </ul>
+
+        <h3>2. تحسين محركات البحث (SEO)</h3>
+        <ul>
+            <li>استخدم سمة <code>&lt;title&gt;</code> وصفيًا</li>
+            <li>أضف وصف <code>meta description</code></li>
+            <li>استخدم عناصر دلالية</li>
+            <li>استخدم سمة <code>alt</code> للصور</li>
+            <li>أنشئ هيكل عنوان منطقي</li>
+        </ul>
+
+        <h3>3. الأداء</h3>
+        <ul>
+            <li>استخدم <code>loading="lazy"</code> للصور</li>
+            <li>حدد أبعاد الصور (<code>width</code> و <code>height</code>)</li>
+            <li>استخدم <code>&lt;picture&gt;</code> للصور المتجاوبة</li>
+            <li>ضع scripts في نهاية <code>&lt;body&gt;</code> أو استخدم <code>defer</code></li>
+            <li>استخدم التخزين المؤقت (caching)</li>
+        </ul>
+
+        <h3>4. الصيانة</h3>
+        <ul>
+            <li>اكتب تعليقات للكود المعقد</li>
+            <li>استخدم تسميات متسقة</li>
+            <li>اجعل الكود مقروءًا</li>
+            <li>استخدم أدوات التحقق من HTML</li>
+            <li>اتبع معايير W3C</li>
+        </ul>
+
+        <hr>
+
+        <h2 id="advanced"><span class="icon">🚀</span>10. المفاهيم المتقدمة</h2>
+        <p>بعد إتقان الأساسيات، يمكنك الانتقال إلى المفاهيم المتقدمة التي تجعل صفحات الويب أكثر قوة وتفاعلية.</p>
+
+        <div class="info-box">
+            <h3>المفاهيم المتقدمة</h3>
+            <ul>
+                <li>APIs المتقدمة: Geolocation, Web Storage, Fetch API</li>
+                <li>Web Components: إنشاء عناصر مخصصة قابلة لإعادة الاستخدام</li>
+                <li>Service Workers: إمكانية العمل بدون اتصال</li>
+                <li>WebSockets: الاتصال في الوقت الفعلي</li>
+                <li>Canvas API: الرسم والرسوم المتحركة</li>
+                <li>SVG: الرسومات المتجهة القابلة للتوسع</li>
+            </ul>
+        </div>
+
+        <div class="note">
+            <strong>💡 نصيحة:</strong> ابدأ بتعلم المفاهيم المتقدمة تدريجياً. لا تحاول تعلم كل شيء دفعة واحدة. ركز على المفاهيم التي تحتاجها في مشاريعك الحالية.
+        </div>
+
+        <h2 id="resources"><span class="icon">📚</span>11. المصادر والأدوات</h2>
+        <p>هناك العديد من المصادر والأدوات الممتازة لتعلم HTML وتحسين مهاراتك.</p>
+
+        <div class="info-box">
+            <h3>المصادر التعليمية</h3>
+            <ul>
+                <li>MDN Web Docs: المصدر الأكثر شمولاً لتعلم الويب</li>
+                <li>W3Schools: دروس تفاعلية للمبتدئين</li>
+                <li>freeCodeCamp: دورات مجانية شاملة</li>
+                <li>CSS-Tricks: مقالات متقدمة ونصائح عملية</li>
+                <li>HTML.com: دليل شامل للمبتدئين</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>الأدوات المفيدة</h3>
+            <ul>
+                <li>VS Code: محرر كود قوي ومجاني</li>
+                <li>Chrome DevTools: أدوات تطوير المتصفح</li>
+                <li>HTML Validator: التحقق من صحة الكود</li>
+                <li>Can I Use: التحقق من دعم المتصفحات</li>
+                <li>CodePen: تجربة الكود بشكل تفاعلي</li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2><span class="icon">🔧</span>أدوات مفيدة</h2>
+
+        <div class="info-box">
+            <h3>أدوات التطوير</h3>
+            <table>
+                <tr><th>الأداة</th><th>الوصف</th><th>الرابط</th></tr>
+                <tr><td>HTML Validator</td><td>التحقق من صحة HTML</td><td>validator.w3.org</td></tr>
+                <tr><td>MDN Web Docs</td><td>وثائق HTML الشاملة</td><td>developer.mozilla.org/ar/docs/Web/HTML</td></tr>
+                <tr><td>W3Schools</td><td>دروس تفاعلية</td><td>w3schools.com/html</td></tr>
+                <tr><td>Can I Use</td><td>دعم المتصفحات</td><td>caniuse.com</td></tr>
+                <tr><td>CodePen</td><td>تجريب الكود</td><td>codepen.io</td></tr>
+                <tr><td>JSFiddle</td><td>تجربة الكود</td><td>jsfiddle.net</td></tr>
+                <tr><td>Stack Overflow</td><td>حلول المشاكل</td><td>stackoverflow.com</td></tr>
+            </table>
+        </div>
+
+        <div class="info-box">
+            <h3>أدوات الأداء</h3>
+            <table>
+                <tr><th>الأداة</th><th>الوصف</th><th>الرابط</th></tr>
+                <tr><td>PageSpeed Insights</td><td>تحليل الأداء</td><td>pagespeed.web.dev</td></tr>
+                <tr><td>Lighthouse</td><td>فحص الجودة</td><td>developers.google.com/web/tools/lighthouse</td></tr>
+                <tr><td>WebPageTest</td><td>اختبار الأداء</td><td>webpagetest.org</td></tr>
+                <tr><td>GTmetrix</td><td>تحليل السرعة</td><td>gtmetrix.com</td></tr>
+            </table>
+        </div>
+
+        <hr>
+
+        <h2><span class="icon">📞</span>معلومات الاتصال</h2>
+        <div class="info-box">
+            <p><strong>تم إعداد هذا الدليل بواسطة:</strong> شركه VORTX</p>
+            <p><strong>تاريخ الإنشاء:</strong> يناير 2026</p>
+            <p><strong>آخر تحديث:</strong> يناير 2026</p>
+            <p><strong>الإصدار:</strong> 1.0</p>
+        </div>
+
+        <div class="note">
+            <strong>💡 ملاحظة:</strong> يمكن حفظ هذه الصفحة كملف HTML وفتحها في أي متصفح للحصول على نسخة قابلة للطباعة. كما يمكن تخصيصها حسب احتياجاتك.
+        </div>
+
+        <script>
+            // إضافة تاريخ اليوم تلقائيًا
+            document.addEventListener('DOMContentLoaded', function() {
+                // إضافة تاريخ الطباعة
+                const date = new Date().toLocaleDateString('ar-EG', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                const dateElement = document.createElement('p');
+                dateElement.innerHTML = `<strong>تاريخ الطباعة:</strong> ${date}`;
+                document.querySelector('.container').appendChild(dateElement);
+
+                // شريط التمرير
+                const scrollProgress = document.querySelector('.scroll-progress');
+                if (scrollProgress) {
+                    window.addEventListener('scroll', () => {
+                        const scrollTop = window.scrollY;
+                        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                        const scrollPercent = (scrollTop / docHeight) * 100;
+                        scrollProgress.style.width = `${scrollPercent}%`;
+                    });
+                }
+
+                // زر العودة للأعلى
+                const backToTop = document.querySelector('.back-to-top');
+                if (backToTop) {
+                    window.addEventListener('scroll', () => {
+                        if (window.scrollY > 300) {
+                            backToTop.classList.add('visible');
+                        } else {
+                            backToTop.classList.remove('visible');
+                        }
+                    });
+
+                    backToTop.addEventListener('click', () => {
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    });
+                }
+
+                // إضافة تأثيرات حركية للعناصر
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }
+                    });
+                }, observerOptions);
+
+                // تطبيق التأثير على جميع العناوين h2
+                document.querySelectorAll('h2').forEach(element => {
+                    element.style.opacity = '0';
+                    element.style.transform = 'translateY(20px)';
+                    element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    observer.observe(element);
+                });
+
+                // إضافة تأثيرات على الجداول
+                document.querySelectorAll('table').forEach(table => {
+                    table.style.opacity = '0';
+                    table.style.transform = 'translateY(20px)';
+                    table.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    observer.observe(table);
+                });
+
+                // تحسين التنقل السلس
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const target = document.querySelector(this.getAttribute('href'));
+                        if (target) {
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    });
+                });
+
+                // إضافة تأثير hover على الكود
+                document.querySelectorAll('pre').forEach(pre => {
+                    pre.addEventListener('mouseenter', function() {
+                        this.style.transform = 'scale(1.02)';
+                        this.style.boxShadow = 'var(--shadow-lg)';
+                    });
+                    pre.addEventListener('mouseleave', function() {
+                        this.style.transform = 'scale(1)';
+                        this.style.boxShadow = 'var(--shadow-md)';
+                    });
+                });
+            });
+        </script>
+
+    </div>
+</body>
+</html>
